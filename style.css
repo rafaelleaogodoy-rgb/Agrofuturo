@@ -1,0 +1,19 @@
+/* Definição de cores para o Modo Claro e Escuro */
+:root {
+    --bg-principal: #fff159; /* Amarelo */
+    --bg-fundo: #f5f5f5;
+    --texto-principal: #333333;
+}
+
+[data-theme="dark"] {
+    --bg-principal: #1b1b1b; /* Preto/Cinza escuro */
+    --bg-fundo: #121212;
+    --texto-principal: #ffffff;
+}
+
+/* Estilo do Card de Produto Agrícola */
+.card-produto {
+    background-color: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--borda);
+}

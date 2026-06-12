@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroLivre - 500+ Produtos Agrícolas e Alimentos</title>
+    <style>
+        /* Cores Base */
+        :root {
+            --bg-principal: #fff159; /* Amarelo característico */
+            --bg-fundo: #f5f5f5;
+            --bg-card: #ffffff;
+            --texto-principal: #333333;
+            --texto-secundario: #666666;
+            --botao-comprar: #3483fa;
+            --botao-comprar-hover: #2968c8;
+            --borda: #e6e6e6;
+        }
+
+        /* Modo Escuro */
+        [data-theme="dark"] {
+            --bg-principal: #1b1b1b;
+            --bg-fundo: #121212;
+            --bg-card: #1e1e1e;
+            --texto-principal: #ffffff;
+            --texto-secundario: #aaaaaa;
+            --botao-comprar: #2968c8;
+            --botao-comprar-hover: #3483fa;
+            --borda: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-fundo);
+            color: var(--texto-principal);
+            font-size: 16px;
+        }
+
+        /* Barra de Acessibilidade */
+        .barra-acessibilidade {
+            background-color: #222;
+            color: white;
+            padding: 8px 4%;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .barra-acessibilidade button {
+            background: #444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .barra-acessibilidade button:hover {
+            background: #555;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-principal);
+            padding: 20px 4%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2d3277;
+            text-decoration: none;
+        }
+        [data-theme="dark"] .logo {
+            color: #fff159;
+        }
+
+        .busca {
+            flex-grow: 1;
+            max-width: 500px;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            font-size: 15px;
+        }
+
+        .busca:focus {
+            outline: 2px solid var(--botao-comprar);
+        }
+
+        /* Botão do Carrinho no Header */
+        .btn-carrinho-header {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            position: relative;
+            padding: 5px 10px;
+        }
+        
+        .contador-carrinho {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #e60000;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Layout Principal com Lateral do Carrinho */
+        .layout-principal {
+            display: flex;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 4%;
+            gap: 30px;
+        }
+
+        .conteudo {
+            flex: 3;
+        }
+
+        .titulo-secao {
+            margin-bottom: 20px;
+            font-size: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contador-produtos-vistos {
+            font-size: 14px;
+            color: var(--texto-secundario);
+            font-weight: normal;
+        }
+
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        /* Card de Produto */
+        .card-produto {
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--borda);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-produto:hover {
+            box-shadow: 0 7px 16px 0 rgba(0,0,0,.11);
+        }
+
+        .produto-imagem {
+            width: 100%;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .produto-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .produto-nome {
+            font-size: 15px;
+            color: var(--texto-principal);
+            font-weight: normal;
+            line-height: 1.3;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .produto-preco {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--texto-principal);
+        }
+
+        .frete-gratis {
+            color: #00a650;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .btn-comprar {
+            background-color: var(--botao-comprar);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .btn-comprar:hover {
+            background-color: var(--botao-comprar-hover);
+        }
+
+        /* Mensagem de erro na busca */
+        .sem-resultados {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: var(--texto-secundario);
+            font-size: 18px;
+            display: none;
+        }
+
+        /* Seção Lateral do Carrinho */
+        .lateral-carrinho {
+            flex: 1;
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            padding: 20px;
+            align-self: flex-start;
+            position: sticky;
+            top: 100px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .titulo-carrinho {
+            font-size: 18px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--borda);
+            padding-bottom: 10px;
+        }
+
+        .itens-carrinho {
+            overflow-y: auto;
+            flex-grow: 1;
+            margin-bottom: 15px;
+            max-height: 40vh;
+        }
+
+        .item-carrinho {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--borda);
+            font-size: 14px;
+        }
+
+        .item-detalhes {
+            max-width: 70%;
+        }
+
+        .item-nome {
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-remover {
+            background: none;
+            border: none;
+            color: #ff3333;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .total-carrinho {
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid var(--borda);
+        }
+
+        .btn-finalizar {
+            background-color: #00a650;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-finalizar:hover {
+            background-color: #008741;
+        }
+
+        /* Responsividade para telas menores */
+        @media (max-width: 768px) {
+            .layout-principal {
+                flex-direction: column;
+            }
+            .lateral-carrinho {
+                position: static;
+                width: 100%;
+            }
+            .busca {
+                width: 40%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="barra-acessibilidade">
+        <button onclick="alterarFonte(1)" title="Aumentar Letra">A+</button>
+        <button onclick="alterarFonte(-1)" title="Diminuir Letra">A-</button>
+        <button onclick="lerPagina()" id="btn-voz" title="Ler Página por Voz">🔊 Ouvir Página</button>
+        <button onclick="alternarTema()" title="Mudar Tema">Contrastes 🌓</button>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">AgroLivre</a>
+            <input type="text" id="campo-busca" class="busca" oninput="filtrarProdutos()" placeholder="Busque por 'Alimento', 'Trator', 'Café', 'Semente', etc...">
+            <button class="btn-carrinho-header" title="Carrinho de Compras">
+                🛒 <span class="contador-carrinho" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="layout-principal">
+        <main class="conteudo" id="conteudo-principal">
+            <h2 class="titulo-secao">
+                Catálogo Geral 
+                <span class="contador-produtos-vistos" id="contador-produtos">(Carregando...)</span>
+            </h2>
+            
+            <div class="grid-produtos" id="lista-produtos">
+                <div id="busca-vazia" class="sem-resultados">
+                    Nenhum produto encontrado para sua busca. 🌾
+                </div>
+            </div>
+        </main>
+
+        <aside class="lateral-carrinho">
+            <h3 class="titulo-carrinho">Seu Carrinho</h3>
+            <div class="itens-carrinho" id="itens-carrinho">
+                <p style="color: var(--texto-secundario); text-align: center; padding-top: 20px;">O carrinho está vazio.</p>
+            </div>
+            <div class="total-carrinho">
+                <span>Total:</span>
+                <span id="preco-total">R$ 0,00</span>
+            </div>
+            <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
+        </aside>
+    </div>
+
+    <script>
+        // --- GERADOR AUTOMÁTICO DE 500 PRODUTOS ---
+        const bancoDeProdutos = [];
+
+        const produtosIniciais = [
+            { nome: "Trator Elétrico EcoPlante 450V", preco: 189000, frete: "Frete grátis", cor: "#e2f0d9", textoCor: "#385723", tag: "🚜 Trator" },
+            { nome: "Herbicida Sustentável Orgânico 5L", preco: 249, frete: "Frete grátis", cor: "#eaf2e8", textoCor: "#2e7d32", tag: "🌱 Bio" },
+            { nome: "Sementes de Grãos Saco 20kg", preco: 120, frete: "Envio rápido hoje", cor: "#fff2cc", textoCor: "#7f6000", tag: "🌾 Grãos" },
+            { nome: "Drone Pulverizador AgroHawk X12", preco: 45000, frete: "Frete grátis", cor: "#fce4d6", textoCor: "#c65911", tag: "🛸 Drone" },
+            { nome: "Kit Sensor de Umidade do Solo Wi-Fi", preco: 380, frete: "Envio rápido hoje", cor: "#e8f4f8", textoCor: "#1f4e78", tag: "💧 Sensor" },
+            { nome: "Caixa de Laranja Pera Orgânica Direto do Produtor 10kg", preco: 45, frete: "Envio rápido hoje", cor: "#fce4d6", textoCor: "#b25900", tag: "🍊 Laranjas" },
+            { nome: "Mel de Abelha Silvestre 100% Puro Pote 1kg", preco: 68, frete: "Frete grátis", cor: "#fff2cc", textoCor: "#8c6b00", tag: "🍯 Mel" },
+            { nome: "Café Especial Gourmet Arábica Em Grãos 1kg", preco: 89, frete: "Envio rápido hoje", cor: "#e2f0d9", textoCor: "#2e5c1e", tag: "☕ Café" },
+            { nome: "Queijo Minas Artesanal Canastra Meia Cura Real", preco: 75, frete: "Frete grátis", cor: "#f2f2f2", textoCor: "#595959", tag: "🧀 Queijo" }
+        ];
+        bancoDeProdutos.push(...produtosIniciais);
+
+        const categoriasDeAlimentos = ["Arroz Agulhinha", "Feijão Carioca", "Milho para Pamonha", "Açúcar Mascavo", "Farinha de Mandioca Artesanal", "Goiabada Cascão", "Cachaça Envelhecida", "Castanha de Caju", "Azeite de Oliva Extravirgem Regional", "Geleia de Morango Orgânica"];
+        const categoriasDeEquipamentos = ["Enxada Reforçada", "Pá de Bico", "Pulverizador Costal manual", "Roçadeira a Gasolina", "Mangueira de Irrigação Gotejamento", "Tesoura de Poda Profissional", "Luva de Raspas Protetora"];
+
+        for (let i = 1; i <= 491; i++) {
+            if (i % 2 === 0) {
+                const nomeAlimento = categoriasDeAlimentos[i % categoriasDeAlimentos.length];
+                const pesoSimulado = (i % 5) + 1;
+                bancoDeProdutos.push({
+                    nome: `${nomeAlimento} Premium da Fazenda Lote #${100 + i} - ${pesoSimulado}kg`,
+                    preco: 15 + (i % 85),
+                    frete: i % 4 === 0 ? "Frete grátis" : "Envio rápido",
+                    cor: "#fff2cc",
+                    textoCor: "#8c6b00",
+                    tag: "🍎 Alimento"
+                });
+            } else {
+                const nomeEquipamento = categoriasDeEquipamentos[i % categoriasDeEquipamentos.length];
+                bancoDeProdutos.push({
+                    nome: `${nomeEquipamento} AgroDurável Série Pro v${i}`,
+                    preco: 45 + (i * 3 % 450),
+                    frete: i % 3 === 0 ? "Frete grátis" : "Envio imediato",
+                    cor: "#f2f2f2",
+                    textoCor: "#444444",
+                    tag: "⚙️ Equipamento"
+                });
+            }
+        }
+
+        // --- INJEÇÃO DOS PRODUTOS NA TELA ---
+        function renderizarProdutos(lista) {
+            const grid = document.getElementById('lista-produtos');
+            const cardsAntigos = grid.querySelectorAll('.card-produto');
+            cardsAntigos.forEach(card => card.remove());
+
+            lista.forEach(prod => {
+                const divCard = document.createElement('div');
+                divCard.classList.add('card-produto');
+                divCard.innerHTML = `
+                    <div class="produto-imagem" style="background-color: ${prod.cor}; color: ${prod.textoCor};">${prod.tag}</div>
+                    <div class="produto-info">
+                        <h3 class="produto-nome">${prod.nome}</h3>
+                        <p class="produto-preco">R$ ${prod.preco}</p>
+                        <p class="frete-gratis">${prod.frete}</p>
+                        <button class="btn-comprar" onclick="adicionarAoCarrinho('${prod.nome.replace(/'/g, "\\'")}', ${prod.preco})">Adicionar ao carrinho</button>
+                    </div>
+                `;
+                grid.insertBefore(divCard, document.getElementById('busca-vazia'));
+            });
+
+            document.getElementById('contador-produtos').innerText = `(${lista.length} exibidos)`;
+        }
+
+        renderizarProdutos(bancoDeProdutos);
+
+        // --- FUNÇÃO DA BARRA DE PESQUISA OTIMIZADA ---
+        function filtrarProdutos() {
+            const input = document.getElementById('campo-busca');
+            const filtro = input.value.toLowerCase().trim();
+            const grid = document.getElementById('lista-produtos');
+            const cards = grid.getElementsByClassName('card-produto');
+            const msgVazia = document.getElementById('busca-vazia');
+            
+            let encontrouAlgum = false;
+            let totalVisiveis = 0;
+
+            for (let i = 0; i < cards.length; i++) {
+                const nomeProduto = cards[i].querySelector('.produto-nome').innerText.toLowerCase();
+                
+                if (nomeProduto.includes(filtro)) {
+                    cards[i].style.display = "flex";
+                    encontrouAlgum = true;
+                    totalVisiveis++;
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+
+            msgVazia.style.display = encontrouAlgum ? "none" : "block";
+            document.getElementById('contador-produtos').innerText = `(${totalVisiveis} exibidos)`;
+        }
+
+        // --- SISTEMA DO CARRINHO ---
+        let carrinho = [];
+
+        function adicionarAoCarrinho(nome, preco) {
+            const itemExistente = carrinho.find(item => item.nome === nome);
+            if (itemExistente) {
+                itemExistente.quantidade += 1;
+            } else {
+                carrinho.push({ nome: nome, preco: preco, quantidade: 1 });
+            }
+            atualizarInterfaceCarrinho();
+        }
+
+        function removerDoCarrinho(nome) {
+            carrinho = carrinho.filter(item => item.nome !== nome);
+            atualizarInterfaceCarrinho();
+        }
+
+        function atualizarInterfaceCarrinho() {
+            const containerItens = document.getElementById('itens-carrinho');
+            const containerTotal = document.getElementById('preco-total');
+            const contadorHeader = document.getElementById('cart-count');
+            
+            containerItens.innerHTML = '';
+            let totalGeral = 0;
+            let totalItens = 0;
+
+            if (carrinho.length === 0) {
+                containerItens.innerHTML = '<p style="color: var(--texto-secundario); text-align: center; padding-top: 20px;">O carrinho está vazio.</p>';
+            } else {
+                carrinho.forEach(item => {
+                    totalGeral += item.preco * item.quantidade;
+                    totalItens += item.quantidade;
+
+                    const divItem = document.createElement('div');
+                    divItem.classList.add('item-carrinho');
+                    divItem.innerHTML = `
+                        <div class="item-detalhes">
+                            <div class="item-nome" title="${item.nome}">${item.nome}</div>
+                            <div style="color: var(--texto-secundario); font-size:12px;">${item.quantidade}x R$ ${item.preco.toLocaleString('pt-BR')}</div>
+                        </div>
+                        <button class="btn-remover" onclick="removerDoCarrinho('${item.nome.replace(/'/g, "\\'")}')">❌</button>
+                    `;
+                    containerItens.appendChild(divItem);
+                });
+            }
+
+            containerTotal.innerText = `R$ ${totalGeral.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+            contadorHeader.innerText = totalItens;
+        }
+
+        function finalizarCompra() {
+            if (carrinho.length === 0) {
+                alert('Seu carrinho está vazio!');
+                return;
+            }
+            alert('Compra finalizada com sucesso! Obrigado por comprar no AgroLivre.');
+            carrinho = [];
+            atualizarInterfaceCarrinho();
+        }
+
+        // --- SISTEMA DE ACESSIBILIDADE E TEMA ---
+        let tamanhoFonteAtual = 16;
+        function alterarFonte(direcao) {
+            tamanhoFonteAtual += direcao;
+            if (tamanhoFonteAtual < 12) tamanhoFonteAtual = 12;
+            if (tamanhoFonteAtual > 24) tamanhoFonteAtual = 24;
+            document.body.style.fontSize = tamanhoFonteAtual + 'px';
+        }
+
+        function alternarTema() {
+            const html = document.documentElement;
+            const temaAtual = html.getAttribute('data-theme');
+            if (temaAtual === 'dark') {
+                html.removeAttribute('data-theme');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+            }
+        }
+
+        // --- NOVO SISTEMA DE VOZ TOTALMENTE FUNCIONAL ---
+        let lendo = false;
+        const sinteseVoz = window.speechSynthesis;
+        let listaUtterances = []; // Armazena a fila de falas para não travar o navegador
+
+        function lerPagina() {
+            const btnVoz = document.getElementById('btn-voz');
+
+            // Se já estiver lendo, o botão serve para parar tudo imediatamente
+            if (lendo) {
+                sinteseVoz.cancel();
+                listaUtterances = [];
+                btnVoz.innerText = "🔊 Ouvir Página";
+                lendo = false;
+                return;
+            }
+
+            // Captura os elementos de produtos atualmente renderizados e VISÍVEIS na tela
+            const cards = document.getElementsByClassName('card-produto');
+            let textosParaLer = [];
+
+            textosParaLer.push("Bem-vindo ao AgroLivre. Listando produtos disponíveis.");
+
+            let lidos = 0;
+            for (let i = 0; i < cards.length; i++) {
+                // Só lê se o produto não estiver ocultado pelo filtro de busca
+                if (cards[i].style.display !== "none") {
+                    const nome = cards[i].querySelector('.produto-nome').innerText;
+                    const preco = cards[i].querySelector('.produto-preco').innerText;
+                    textosParaLer.push(`${nome}, por apenas ${preco}.`);
+                    lidos++;
+                }
+                // Limita a leitura aos 15 primeiros itens visíveis para evitar travamentos longos
+                if (lidos >= 15) {
+                    textosParaLer.push("Para ouvir o resto dos quinhentos produtos, use a barra de pesquisa para filtrar.");
+                    break;
+                }
+            }
+
+            if (lidos === 0) {
+                textosParaLer.push("Nenhum produto encontrado na busca atual.");
+            }
+
+            // Ativa o estado de leitura
+            lendo = true;
+            btnVoz.innerText = "🛑 Parar Leitura";
+
+            // Enfileira os blocos de texto na API de voz do navegador
+            textosParaLer.forEach((texto, index) => {
+                const utterance = new SpeechSynthesisUtterance(texto);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 1.1; // Velocidade ligeiramente otimizada para catálogos extensos
+
+                // No último pedaço de texto da fila, redefine o botão de volta ao normal
+                if (index === textosParaLer.length - 1) {
+                    utterance.onend = function() {
+                        btnVoz.innerText = "🔊 Ouvir Página";
+                        lendo = false;
+                        listaUtterances = [];
+                    };
+                }
+                
+                listaUtterances.push(utterance);
+                sinteseVoz.speak(utterance);
+            });
+        }
+    </script>
+</body>
+</html>         
